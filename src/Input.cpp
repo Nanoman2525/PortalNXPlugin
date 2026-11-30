@@ -116,14 +116,14 @@ uint8_t ButtonCodeToBitPosition(ButtonCode_t buttonCode)
         48,  // KEY_RBRACKET
         51,  // KEY_SEMICOLON
         52,  // KEY_APOSTROPHE
-        53,  // KEY_BACKQUOTE
+        50,  // KEY_BACKQUOTE
         54,  // KEY_COMMA
         55,  // KEY_PERIOD
         56,  // KEY_SLASH
-        100, // KEY_BACKSLASH
+        49,  // KEY_BACKSLASH
         45,  // KEY_MINUS
         46,  // KEY_EQUAL
-        40,  // KEY_ENTER
+        88,  // KEY_ENTER
         44,  // KEY_SPACE
         42,  // KEY_BACKSPACE
         43,  // KEY_TAB
@@ -225,11 +225,11 @@ ButtonCode_t BitPositionToButtonCode(uint8_t bitPosition)
         KEY_EQUAL,      // 46
         KEY_LBRACKET,   // 47
         KEY_RBRACKET,   // 48
-        BUTTON_CODE_INVALID, // 49
-        BUTTON_CODE_INVALID, // 50
+        KEY_BACKSLASH,  // 49
+        KEY_BACKQUOTE,  // 50
         KEY_SEMICOLON,  // 51
         KEY_APOSTROPHE, // 52
-        KEY_BACKQUOTE,  // 53
+        BUTTON_CODE_INVALID, // 53
         KEY_COMMA,      // 54
         KEY_PERIOD,     // 55
         KEY_SLASH,      // 56
@@ -276,7 +276,7 @@ ButtonCode_t BitPositionToButtonCode(uint8_t bitPosition)
         KEY_PAD_9,      // 97
         KEY_PAD_0,      // 98
         KEY_PAD_DECIMAL, // 99
-        KEY_BACKSLASH,  // 100
+        BUTTON_CODE_INVALID, // 100
         KEY_APP,        // 101
     };
 
@@ -312,7 +312,7 @@ void ProcessKeyboardState(const nn::hid::KeyboardState& kbState, nn::hid::Keyboa
         { (1 << 1), KEY_LSHIFT },
         { (1 << 2), KEY_LALT },
         { (1 << 3), KEY_LWIN },
-        // { (1 << 4), ??? }, // TODO: See what this missing value is
+        // { (1 << 4), ??? }, // TODO: Confirm missing value (Might be KEY_RCONTROL)
         { (1 << 5), KEY_RSHIFT },
         { (1 << 6), KEY_RALT },
         { (1 << 7), KEY_RWIN },
@@ -424,13 +424,13 @@ void ProcessKeyboardTypingInput(const nn::hid::KeyboardState& kbState, uint64_t&
         { 46, '=', '+' },   // Equal/Plus
         { 47, '[', '{' },   // Left Bracket/Brace
         { 48, ']', '}' },   // Right Bracket/Brace
+        { 49, '\\', '|' },  // Backslash/Pipe
+        { 50, '`', '~' },   // Backtick/Tilde
         { 51, ';', ':' },   // Semicolon/Colon
         { 52, '\'', '"' },  // Apostrophe/Quote
-        { 53, '`', '~' },   // Backtick/Tilde
         { 54, ',', '<' },   // Comma/Less Than
         { 55, '.', '>' },   // Period/Greater Than
         { 56, '/', '?' },   // Slash/Question Mark
-        // { 100, '\\', '|' }, // Backslash/Pipe (TODO: From my testing, the backslash key does absolutely nothing. If this is reimplemented, increase the size of uint64_t mask)
     };
 
     const int unicodeKeyMapSize = sizeof(unicodeKeyMap) / sizeof(unicodeKeyMap[0]);
